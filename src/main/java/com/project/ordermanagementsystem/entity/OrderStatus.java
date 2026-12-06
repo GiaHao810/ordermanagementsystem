@@ -1,11 +1,12 @@
 package com.project.ordermanagementsystem.entity;
 
 public enum OrderStatus {
-    PLACING,
+    NEW,
     PLACED,
     DELIVERING,
     DELIVERED,
     ERROR,
     ERRORPROCESSING,
-    DONE
+    FINISHED,
+    CANCELED
 }

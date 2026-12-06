@@ -9,12 +9,23 @@ public class Product {
     private int stock;
     private Status status;
 
-    public Product(String id, String name, BigDecimal price, int stock, Status status) {
+    public Product(String id, String name, BigDecimal price, int stock) {
         setId(id);
         setName(name);
         setPrice(price);
         setStock(stock);
-        setStatus(status);
+        this.status = Status.ACTIVE;
+    }
+
+    @Override
+    public String toString() {
+        return "Product{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                ", price=" + price +
+                ", stock=" + stock +
+                ", status=" + status +
+                '}';
     }
 
     public String getId() {
@@ -45,7 +56,7 @@ public class Product {
     }
 
     public void setName(String name) {
-        if(name == null || name.isEmpty()){
+        if(name == null || name.isBlank()){
             throw new IllegalArgumentException("Name cannot be null or empty");
         }
         this.name = name;
@@ -62,15 +73,17 @@ public class Product {
         if(stock < 0){
             throw new IllegalArgumentException("Stock cannot be negative");
         }
-
-        if(stock > this.stock){
-            throw new IllegalArgumentException("Stock cannot be greater than the original stock quantity");
-        }
-
         this.stock = stock;
     }
 
     public void setStatus(Status status) {
         this.status = status;
+    }
+
+    public boolean checkStock(int quantity){
+        if(quantity > this.stock){
+            return false;
+        }
+        return true;
     }
 }

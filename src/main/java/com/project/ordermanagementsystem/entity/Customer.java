@@ -6,11 +6,21 @@ public class Customer {
     private String email;
     private String phonenumber;
 
+    @Override
+    public String toString() {
+        return "Customer{" +
+                "id='" + id + '\'' +
+                "\n fullname='" + fullname + '\'' +
+                "\n email='" + email + '\'' +
+                "\n phonenumber='" + phonenumber + '\'' +
+                '}';
+    }
+
     public Customer(String id, String fullname, String email, String phonenumber) {
-        this.id = id;
-        this.fullname = fullname;
-        this.email = email;
-        this.phonenumber = phonenumber;
+        setId(id);
+        setFullname(fullname);
+        setEmail(email);
+        setPhonenumber(phonenumber);
     }
 
     public String getId() {
@@ -51,6 +61,9 @@ public class Customer {
     }
 
     public void setPhonenumber(String phonenumber) {
+        if (phonenumber == null || phonenumber.isBlank()) {
+            throw new IllegalArgumentException("Phone number cannot be blank");
+        }
         this.phonenumber = phonenumber;
     }
 }

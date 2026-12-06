@@ -8,17 +8,26 @@ public class Order {
     private String orderid;
     private Customer customer;
     private List<OrderItem> orderItems;
-    private BigDecimal total;
     private LocalDateTime date;
     private OrderStatus status;
 
-    public Order(String orderid, Customer customer, List<OrderItem> orderItems, BigDecimal total, LocalDateTime date, OrderStatus status) {
+    @Override
+    public String toString() {
+        return "Order{" +
+                "orderid='" + orderid + '\'' +
+                "\n customer=" + customer.toString() +
+                "\n orderItems=" + orderItems.toString() +
+                "\n date=" + date +
+                "\n status=" + status +
+                '}';
+    }
+
+    public Order(String orderid, Customer customer, List<OrderItem> orderItems, LocalDateTime date) {
         this.orderid = orderid;
         this.customer = customer;
         this.orderItems = orderItems;
-        this.total = total;
         this.date = date;
-        this.status = status;
+        this.status = OrderStatus.PLACING;
     }
 
     public String getOrderid() {
@@ -30,11 +39,7 @@ public class Order {
     }
 
     public List<OrderItem> getorderItems() {
-        return orderItems;
-    }
-
-    public BigDecimal getTotal() {
-        return total;
+        return List.copyOf(orderItems);
     }
 
     public LocalDateTime getDate() {
@@ -63,14 +68,8 @@ public class Order {
         this.orderItems = orderItems;
     }
 
-    public void setTotal(BigDecimal total) {
-        if(total.compareTo(BigDecimal.ZERO)<0)
-            throw new IllegalArgumentException("Total cannot be negative");
-        this.total = total;
-    }
-
     public void setDate(LocalDateTime date) {
-        if(date==null || date.isBefore(LocalDateTime.now())){
+        if(date==null){
             throw new IllegalArgumentException("Date cannot be null or before now");
         }
         this.date = date;
@@ -81,10 +80,6 @@ public class Order {
     }
 
     public BigDecimal calculateTotal() {
-        BigDecimal temp = BigDecimal.ZERO;
-
-        for(OrderItem orderItem : orderItems) {
-            temp += orderItem.calculateSubTotal();
-        }
+        return BigDecimal.ZERO;
     }
 }
