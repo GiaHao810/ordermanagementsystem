@@ -73,4 +73,8 @@ public class OrderItem {
 
         return false;
     }
+
+    public void updateUnitPrice(BigDecimal newUnitPrice) {
+        setUnitPrice(newUnitPrice);
+    }
 }

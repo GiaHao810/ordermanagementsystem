@@ -1,14 +1,17 @@
 package com.project.ordermanagementsystem.entity;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Order {
     private String orderid;
     private Customer customer;
     private List<OrderItem> orderItems;
-    private LocalDateTime date;
+    private LocalDateTime createdAt;
     private OrderStatus status;
 
     @Override
@@ -17,17 +20,20 @@ public class Order {
                 "orderid='" + orderid + '\'' +
                 "\n customer=" + customer.toString() +
                 "\n orderItems=" + orderItems.toString() +
-                "\n date=" + date +
+                "\n date=" + createdAt +
                 "\n status=" + status +
                 '}';
     }
 
-    public Order(String orderid, Customer customer, List<OrderItem> orderItems, LocalDateTime date) {
+    public Order() {
+    }
+
+    public Order(String orderid, Customer customer) {
         setOrderid(orderid);
         setCustomer(customer);
-        setorderItems(orderItems);
-        setDate(date);
-        this.status = OrderStatus.NEW;
+        this.orderItems = new ArrayList<>();
+        setCreatedAt(LocalDateTime.now());
+        setStatus(OrderStatus.NEW);
     }
 
     public String getOrderid() {
@@ -42,45 +48,44 @@ public class Order {
         return List.copyOf(orderItems);
     }
 
-    public LocalDateTime getDate() {
-        return date;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
     public OrderStatus getStatus() {
         return status;
     }
 
-    public void setOrderid(String orderid) {
+    protected void setOrderid(String orderid) {
         if(orderid==null)
             throw new IllegalArgumentException("Orderid cannot be null");
         this.orderid = orderid;
     }
 
-    public void setCustomer(Customer customer) {
+    protected void setCustomer(Customer customer) {
         if(customer==null)
             throw new IllegalArgumentException("Customer cannot be null");
         this.customer = customer;
     }
 
-    public void setorderItems(List<OrderItem> orderItems) {
-        if(orderItems==null)
-            throw new IllegalArgumentException("orderItems cannot be null");
-        this.orderItems = orderItems;
-    }
-
-    public void setDate(LocalDateTime date) {
-        if(date==null){
+    protected void setCreatedAt(LocalDateTime createdAt) {
+        if(createdAt ==null){
             throw new IllegalArgumentException("Date cannot be null or before now");
         }
-        this.date = date;
+        this.createdAt = createdAt;
     }
 
-    public void setStatus(OrderStatus status) {
+    protected void setStatus(OrderStatus status) {
         this.status = status;
     }
 
     public BigDecimal calculateTotal() {
-        return BigDecimal.ZERO;
+        BigDecimal total = BigDecimal.ZERO;
+
+        for (OrderItem orderItem : orderItems) {
+            total = total.add(orderItem.calculateSubTotal());
+        }
+        return total;
     }
 
     public void addItem(Product product, int quantity) {
@@ -92,12 +97,38 @@ public class Order {
             throw new IllegalArgumentException("Product cannot be null or negative");
         }
 
-        for(OrderItem orderItem : this.getorderItems()) {
-            if(orderItem.checkDuplicateProduct(product)) {
-                orderItem.setQuantity(orderItem.getQuantity() + quantity);
-            } else {
-                this.getorderItems().add(orderItem);
+        OrderItem existingItem = findItemByProductId(product.getId());
+
+        if (existingItem != null) {
+            existingItem.increaseQuantity(quantity);
+            existingItem.updateUnitPrice(product.getPrice());
+        } else {
+            orderItems.add(new OrderItem(product, quantity));
+        }
+    }
+
+    private OrderItem findItemByProductId(String productId) {
+        for (OrderItem item : orderItems) {
+            if (Objects.equals(
+                    item.getProduct().getId(), productId)) {
+                return item;
             }
         }
+
+        return null;
+    }
+
+    public void place() {
+        if (status != OrderStatus.NEW) {
+            throw new IllegalStateException("Order cannot be placed");
+        }
+
+        if (orderItems.isEmpty()) {
+            throw new IllegalStateException(
+                    "Cannot place an empty order"
+            );
+        }
+
+        status = OrderStatus.PLACED;
     }
 }
