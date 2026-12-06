@@ -5,21 +5,21 @@ import java.math.BigDecimal;
 public class OrderItem {
     private Product product;
     private int quantity;
-    private BigDecimal unitPriceAtPurchase;
+    private BigDecimal unitPrice;
 
     @Override
     public String toString() {
         return "OrderItem{" +
                 "product=" + product +
                 "\n quantity=" + quantity +
-                "\n unitPriceAtPurchase=" + unitPriceAtPurchase +
+                "\n unitPriceAtPurchase=" + unitPrice +
                 '}';
     }
 
     public OrderItem(Product product, int quantity) {
         setProduct(product);
         setQuantity(quantity);
-        setUnitPriceAtPurchase(product.getPrice());
+        setUnitPrice(product.getPrice());
     }
 
     public Product getProduct() {
@@ -30,8 +30,8 @@ public class OrderItem {
         return quantity;
     }
 
-    public BigDecimal getUnitPriceAtPurchase() {
-        return unitPriceAtPurchase;
+    public BigDecimal getUnitPrice() {
+        return unitPrice;
     }
 
     public void setProduct(Product product) {
@@ -48,15 +48,15 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
-    public void setUnitPriceAtPurchase(BigDecimal unitPriceAtPurchase) {
-        if (unitPriceAtPurchase == null || unitPriceAtPurchase.compareTo(BigDecimal.ZERO) <= 0) {
+    public void setUnitPrice(BigDecimal unitPrice) {
+        if (unitPrice == null || unitPrice.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Unit price cannot be null");
         }
-        this.unitPriceAtPurchase = unitPriceAtPurchase;
+        this.unitPrice = unitPrice;
     }
 
     public BigDecimal calculateSubTotal(){
-        return getUnitPriceAtPurchase().multiply(
+        return getUnitPrice().multiply(
                 BigDecimal.valueOf(getQuantity()));
     }
 
@@ -64,5 +64,13 @@ public class OrderItem {
         if(amount <= 0) throw new IllegalArgumentException("Quantity cannot be less than 0");
 
         setQuantity(getQuantity() + amount);
+    }
+
+    public boolean checkDuplicateProduct(Product product) {
+        if(product == null) throw new IllegalArgumentException("OrderItem cannot be null");
+
+        if(product == this.getProduct()) return true;
+
+        return false;
     }
 }

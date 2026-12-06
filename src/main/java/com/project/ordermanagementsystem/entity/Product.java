@@ -81,7 +81,7 @@ public class Product {
     }
 
     public boolean checkStock(int quantity){
-        if(quantity > this.stock){
+        if(quantity > 0 && quantity > this.stock){
             return false;
         }
         return true;

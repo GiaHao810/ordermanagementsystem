@@ -23,11 +23,11 @@ public class Order {
     }
 
     public Order(String orderid, Customer customer, List<OrderItem> orderItems, LocalDateTime date) {
-        this.orderid = orderid;
-        this.customer = customer;
-        this.orderItems = orderItems;
-        this.date = date;
-        this.status = OrderStatus.PLACING;
+        setOrderid(orderid);
+        setCustomer(customer);
+        setorderItems(orderItems);
+        setDate(date);
+        this.status = OrderStatus.NEW;
     }
 
     public String getOrderid() {
@@ -81,5 +81,23 @@ public class Order {
 
     public BigDecimal calculateTotal() {
         return BigDecimal.ZERO;
+    }
+
+    public void addItem(Product product, int quantity) {
+        if(this.getStatus() != OrderStatus.NEW) {
+            throw new IllegalArgumentException("This order is confirmed");
+        }
+
+        if(product==null || quantity<=0) {
+            throw new IllegalArgumentException("Product cannot be null or negative");
+        }
+
+        for(OrderItem orderItem : this.getorderItems()) {
+            if(orderItem.checkDuplicateProduct(product)) {
+                orderItem.setQuantity(orderItem.getQuantity() + quantity);
+            } else {
+                this.getorderItems().add(orderItem);
+            }
+        }
     }
 }
