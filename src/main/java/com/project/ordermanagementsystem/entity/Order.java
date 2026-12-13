@@ -74,6 +74,10 @@ public class Order {
             );
         }
 
+        if(quantity<=0) {
+            throw new IllegalArgumentException("Quantity cannot be less than 0");
+        }
+
         ensureOrderIsNew();
 
         OrderItem existingItem = findItemByProductId(product.getId());
