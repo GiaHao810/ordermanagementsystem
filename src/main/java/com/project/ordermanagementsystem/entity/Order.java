@@ -74,7 +74,7 @@ public class Order {
             );
         }
 
-        checkIfItNewOrder();
+        ensureOrderIsNew();
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
@@ -98,7 +98,7 @@ public class Order {
             throw new IllegalArgumentException("Product cannot be null");
         }
 
-        checkIfItNewOrder();
+        ensureOrderIsNew();
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
@@ -131,7 +131,7 @@ public class Order {
     }
 
     public void place() {
-        checkIfItNewOrder();
+        ensureOrderIsNew();
 
         if (orderItems.isEmpty()) {
             throw new IllegalStateException(
@@ -146,7 +146,7 @@ public class Order {
 
     }
 
-    private void checkIfItNewOrder(){
+    private void ensureOrderIsNew(){
         if(status != OrderStatus.NEW){
             throw new IllegalStateException("Only NEW orders can be cancelled");
         }
