@@ -5,8 +5,7 @@ public enum OrderStatus {
     PLACED,
     DELIVERING,
     DELIVERED,
-    ERROR,
-    ERRORPROCESSING,
     FINISHED,
-    CANCELED
+    CANCELED,
+    ERROR
 }
