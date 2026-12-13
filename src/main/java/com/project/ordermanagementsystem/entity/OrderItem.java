@@ -67,6 +67,8 @@ public class OrderItem {
     void decreaseQuantity(int quantity) {
         if(quantity <= 0) {
             throw new IllegalArgumentException("Decrease quantity cannot be less than or equal 0");
+        } else if (quantity >= getQuantity()) {
+            throw new  IllegalArgumentException("Decrease quantity cannot be greater than or equal the order quantity");
         }
         setQuantity(getQuantity() - quantity);
     }
