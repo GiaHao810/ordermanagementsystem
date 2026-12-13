@@ -8,16 +8,16 @@ import java.util.List;
 import java.util.Objects;
 
 public class Order {
-    private String orderid;
-    private Customer customer;
+    final private String orderId;
+    final private Customer customer;
     private List<OrderItem> orderItems;
-    private LocalDateTime createdAt;
+    final private LocalDateTime createdAt;
     private OrderStatus status;
 
     @Override
     public String toString() {
         return "Order{" +
-                "orderid='" + orderid + '\'' +
+                "orderId='" + orderId + '\'' +
                 "\n customer=" + customer.toString() +
                 "\n orderItems=" + orderItems.toString() +
                 "\n date=" + createdAt +
@@ -25,23 +25,29 @@ public class Order {
                 '}';
     }
 
-    public Order(String orderid, Customer customer) {
-        setOrderid(orderid);
-        setCustomer(customer);
+    public Order(String orderId, Customer customer) {
+
+        if(orderId==null)
+            throw new IllegalArgumentException("orderId cannot be null");
+        if(customer==null)
+            throw new IllegalArgumentException("Customer cannot be null");
+
+        this.orderId = orderId;
+        this.customer = customer;
+        this.createdAt = LocalDateTime.now();
         this.orderItems = new ArrayList<>();
-        setCreatedAt(LocalDateTime.now());
-        setStatus(OrderStatus.NEW);
+        this.status = OrderStatus.NEW;
     }
 
-    public String getOrderid() {
-        return orderid;
+    public String getorderId() {
+        return orderId;
     }
 
     public Customer getCustomer() {
         return customer;
     }
 
-    public List<OrderItem> getorderItems() {
+    public List<OrderItem> getOrderItems() {
         return List.copyOf(orderItems);
     }
 
@@ -51,29 +57,6 @@ public class Order {
 
     public OrderStatus getStatus() {
         return status;
-    }
-
-    private void setOrderid(String orderid) {
-        if(orderid==null)
-            throw new IllegalArgumentException("Orderid cannot be null");
-        this.orderid = orderid;
-    }
-
-    private void setCustomer(Customer customer) {
-        if(customer==null)
-            throw new IllegalArgumentException("Customer cannot be null");
-        this.customer = customer;
-    }
-
-    private void setCreatedAt(LocalDateTime createdAt) {
-        if(createdAt ==null){
-            throw new IllegalArgumentException("Date cannot be null or before now");
-        }
-        this.createdAt = createdAt;
-    }
-
-    protected void setStatus(OrderStatus status) {
-        this.status = status;
     }
 
     public BigDecimal calculateTotal() {
@@ -87,17 +70,14 @@ public class Order {
 
     public void addItem(Product product, int quantity) {
 
-        if(product==null) {
-            throw new IllegalArgumentException("Product cannot be null or negative");
-        }
+        if(product==null)
+            throw new IllegalStateException("Product cannot be null or negative");
 
-        if(quantity<=0) {
+        if(quantity<=0)
             throw new IllegalStateException("Quantity cannot be negative or zero");
-        }
 
-        if(this.getStatus() != OrderStatus.NEW) {
-            throw new IllegalArgumentException("This order is confirmed");
-        }
+        if(this.getStatus() != OrderStatus.NEW)
+            throw new IllegalStateException("This order is confirmed");
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
@@ -107,6 +87,10 @@ public class Order {
         } else {
             orderItems.add(new OrderItem(product, quantity));
         }
+    }
+
+    public void removeItem(Product product, int quantity) {
+
     }
 
     private OrderItem findItemByProductId(String productId) {
@@ -132,5 +116,9 @@ public class Order {
         }
 
         status = OrderStatus.PLACED;
+    }
+
+    public void cancel(){
+
     }
 }

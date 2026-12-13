@@ -20,8 +20,13 @@ public class main {
         order.addItem(productA, 3);
         order.addItem(productB, 2);
 
-        System.out.println(order);
+        System.out.println(order.getorderItems());
 
+        OrderItem item = order.getorderItems().get(0);
 
+        item.increaseQuantity(10);
+        item.updateUnitPrice(new BigDecimal("500000"));
+
+        System.out.println(order.getorderItems());
     }
 }
