@@ -74,11 +74,7 @@ public class Order {
             );
         }
 
-        if (status != OrderStatus.NEW) {
-            throw new IllegalStateException(
-                    "Only NEW orders can be modified"
-            );
-        }
+        checkIfItNewOrder();
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
@@ -101,9 +97,8 @@ public class Order {
         if (product == null) {
             throw new IllegalArgumentException("Product cannot be null");
         }
-        if (status != OrderStatus.NEW) {
-            throw new IllegalStateException("Only NEW orders can be modified");
-        }
+
+        checkIfItNewOrder();
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
@@ -136,9 +131,7 @@ public class Order {
     }
 
     public void place() {
-        if (status != OrderStatus.NEW) {
-            throw new IllegalStateException("Only NEW order can be placed");
-        }
+        checkIfItNewOrder();
 
         if (orderItems.isEmpty()) {
             throw new IllegalStateException(
@@ -151,5 +144,11 @@ public class Order {
 
     public void cancel(){
 
+    }
+
+    private void checkIfItNewOrder(){
+        if(status != OrderStatus.NEW){
+            throw new IllegalStateException("Only NEW orders can be cancelled");
+        }
     }
 }
