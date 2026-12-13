@@ -143,7 +143,8 @@ public class Order {
     }
 
     public void cancel(){
-
+        ensureOrderIsNew();
+        status = OrderStatus.CANCELLED;
     }
 
     private void ensureOrderIsNew(){
