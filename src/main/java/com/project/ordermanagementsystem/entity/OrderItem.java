@@ -55,7 +55,7 @@ public class OrderItem {
         this.unitPrice = unitPrice;
     }
 
-    private BigDecimal calculateSubTotal(){
+    public BigDecimal calculateSubTotal(){
         return getUnitPrice().multiply(
                 BigDecimal.valueOf(getQuantity()));
     }
@@ -74,7 +74,7 @@ public class OrderItem {
         return false;
     }
 
-    private void updateUnitPrice(BigDecimal newUnitPrice) {
+    public void updateUnitPrice(BigDecimal newUnitPrice) {
         setUnitPrice(newUnitPrice);
     }
 }
