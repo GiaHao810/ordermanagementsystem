@@ -3,7 +3,7 @@ package com.project.ordermanagementsystem.entity;
 import java.math.BigDecimal;
 
 public class OrderItem {
-    private Product product;
+    final private Product product;
     private int quantity;
     private BigDecimal unitPrice;
 
@@ -57,13 +57,15 @@ public class OrderItem {
                 BigDecimal.valueOf(getQuantity()));
     }
 
-    private void increaseQuantity(int amount) {
-        if(amount <= 0) throw new IllegalArgumentException("Quantity cannot be less than 0");
-
-        setQuantity(getQuantity() + amount);
+    void increaseQuantity(int quantity) {
+        setQuantity(getQuantity() + quantity);
     }
 
-    private void updateUnitPrice(BigDecimal newUnitPrice) {
+    void decreaseQuantity(int quantity) {
+        setQuantity(getQuantity() - quantity);
+    }
+
+    void updateUnitPrice(BigDecimal newUnitPrice) {
         setUnitPrice(newUnitPrice);
     }
 }

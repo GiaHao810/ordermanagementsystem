@@ -1,69 +1,65 @@
 package com.project.ordermanagementsystem.entity;
 
 public class Customer {
-    private String id;
-    private String fullname;
+    private final String id;
+    private String fullName;
     private String email;
-    private String phonenumber;
+    private String phoneNumber;
 
     @Override
     public String toString() {
         return "Customer{" +
                 "id='" + id + '\'' +
-                "\n fullname='" + fullname + '\'' +
+                "\n fullname='" + fullName + '\'' +
                 "\n email='" + email + '\'' +
-                "\n phonenumber='" + phonenumber + '\'' +
+                "\n phonenumber='" + phoneNumber + '\'' +
                 '}';
     }
 
-    public Customer(String id, String fullname, String email, String phonenumber) {
-        setId(id);
-        setFullname(fullname);
+    public Customer(String id, String fullName, String email, String phoneNumber) {
+        if(id == null)
+            throw new IllegalArgumentException("Customer ID cannot be null");
+
+        this.id = id;
+        setFullName(fullName);
         setEmail(email);
-        setPhonenumber(phonenumber);
+        setPhoneNumber(phoneNumber);
     }
 
     public String getId() {
         return id;
     }
 
-    public void setId(String id) {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("ID cannot be blank");
-        }
-        this.id = id;
+    public String getFullName() {
+        return fullName;
     }
 
-    public String getFullname() {
-        return fullname;
-    }
-
-    public void setFullname(String fullname) {
-        if (fullname == null || fullname.isBlank()) {
+    private void setFullName(String fullName) {
+        if (fullName == null || fullName.isBlank()) {
             throw new IllegalArgumentException("Fullname cannot be blank");
         }
-        this.fullname = fullname;
+        this.fullName = fullName;
     }
 
     public String getEmail() {
         return email;
     }
 
-    public void setEmail(String email) {
+    private void setEmail(String email) {
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("Email cannot be blank");
         }
         this.email = email;
     }
 
-    public String getPhonenumber() {
-        return phonenumber;
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 
-    public void setPhonenumber(String phonenumber) {
-        if (phonenumber == null || phonenumber.isBlank()) {
+    private void setPhoneNumber(String phoneNumber) {
+        if (phoneNumber == null || phoneNumber.isBlank()) {
             throw new IllegalArgumentException("Phone number cannot be blank");
         }
-        this.phonenumber = phonenumber;
+        this.phoneNumber = phoneNumber;
     }
 }

@@ -8,10 +8,10 @@ import java.util.List;
 import java.util.Objects;
 
 public class Order {
-    final private String orderId;
-    final private Customer customer;
-    private List<OrderItem> orderItems;
-    final private LocalDateTime createdAt;
+    private final String orderId;
+    private final Customer customer;
+    private final List<OrderItem> orderItems;
+    private final LocalDateTime createdAt;
     private OrderStatus status;
 
     @Override
@@ -69,15 +69,17 @@ public class Order {
     }
 
     public void addItem(Product product, int quantity) {
+        if (product == null) {
+            throw new IllegalArgumentException(
+                    "Product cannot be null"
+            );
+        }
 
-        if(product==null)
-            throw new IllegalStateException("Product cannot be null or negative");
-
-        if(quantity<=0)
-            throw new IllegalStateException("Quantity cannot be negative or zero");
-
-        if(this.getStatus() != OrderStatus.NEW)
-            throw new IllegalStateException("This order is confirmed");
+        if (status != OrderStatus.NEW) {
+            throw new IllegalStateException(
+                    "Only NEW orders can be modified"
+            );
+        }
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
@@ -89,8 +91,36 @@ public class Order {
         }
     }
 
-    public void removeItem(Product product, int quantity) {
+    //Erase the entire an item in the OrderList shouldn't be considered to be a direct order
+    //It should went through removeQuantity(Product,int) before truely erased
+    //This way, this method do not need to check the condition again
+    private void removeItem(Product product) {
+        getOrderItems().remove(findItemByProductId(product.getId()));
+    }
 
+    public void removeQuantity(Product product, int quantity) {
+        if (product == null) {
+            throw new IllegalArgumentException("Product cannot be null");
+        }
+        if (status != OrderStatus.NEW) {
+            throw new IllegalStateException("Only NEW orders can be modified");
+        }
+
+        OrderItem existingItem = findItemByProductId(product.getId());
+
+        if (existingItem == null) {
+            throw new IllegalStateException("Product cannot be found");
+        }
+
+        if(existingItem.getQuantity() > quantity) {
+            throw new IllegalArgumentException("Decrease quantity cannot be higher than the order quantity");
+        }
+
+        if(existingItem.getQuantity() == quantity) {
+            removeItem(product);
+        }
+
+        existingItem.decreaseQuantity(quantity);
     }
 
     private OrderItem findItemByProductId(String productId) {

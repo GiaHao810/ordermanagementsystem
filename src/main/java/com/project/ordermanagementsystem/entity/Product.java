@@ -3,19 +3,17 @@ package com.project.ordermanagementsystem.entity;
 import java.math.BigDecimal;
 
 public class Product {
-    final private String id;
+    private final String id;
     private String name;
     private BigDecimal price;
     private int stock;
-    private Status status;
+    private final Status status;
 
     public Product(String id, String name, BigDecimal price, int stock) {
-
         if(id == null || id.isEmpty())
-            throw new IllegalArgumentException("ID cannot be null or empty");
+            throw new IllegalArgumentException("Product ID cannot be null or empty");
 
         this.id = id;
-
         setName(name);
         setPrice(price);
         setStock(stock);
