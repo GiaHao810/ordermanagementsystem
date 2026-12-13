@@ -149,7 +149,7 @@ public class Order {
 
     private void ensureOrderIsNew(){
         if(status != OrderStatus.NEW){
-            throw new IllegalStateException("Only NEW orders can be cancelled");
+            throw new IllegalStateException("Operation is not allowed for this order status");
         }
     }
 }
