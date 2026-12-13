@@ -58,11 +58,23 @@ public class OrderItem {
     }
 
     void increaseQuantity(int quantity) {
-        setQuantity(getQuantity() + quantity);
+        int newQuantity = getQuantity() + quantity;
+
+        if (newQuantity > 0) {
+            setQuantity(newQuantity);
+        } else {
+            throw new IllegalArgumentException("Quantity cannot be less or equal than 0");
+        }
     }
 
     void decreaseQuantity(int quantity) {
-        setQuantity(getQuantity() - quantity);
+        int newQuantity = getQuantity() - quantity;
+
+        if (newQuantity > 0) {
+            setQuantity(newQuantity);
+        } else {
+            throw new IllegalArgumentException("Quantity cannot be less or equal than 0");
+        }
     }
 
     void updateUnitPrice(BigDecimal newUnitPrice) {

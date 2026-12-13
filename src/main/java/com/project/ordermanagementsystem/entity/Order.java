@@ -94,8 +94,8 @@ public class Order {
     //Erase the entire an item in the OrderList shouldn't be considered to be a direct order
     //It should went through removeQuantity(Product,int) before truely erased
     //This way, this method do not need to check the condition again
-    private void removeItem(Product product) {
-        getOrderItems().remove(findItemByProductId(product.getId()));
+    private void removeItem(OrderItem item) {
+        orderItems.remove(item);
     }
 
     public void removeQuantity(Product product, int quantity) {
@@ -105,6 +105,9 @@ public class Order {
         if (status != OrderStatus.NEW) {
             throw new IllegalStateException("Only NEW orders can be modified");
         }
+        if (quantity <= 0) {
+            throw new IllegalArgumentException("Decrease quantity cannot be less than or equal 0");
+        }
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
@@ -112,12 +115,14 @@ public class Order {
             throw new IllegalStateException("Product cannot be found");
         }
 
-        if(existingItem.getQuantity() > quantity) {
+        if(existingItem.getQuantity() < quantity) {
             throw new IllegalArgumentException("Decrease quantity cannot be higher than the order quantity");
         }
 
         if(existingItem.getQuantity() == quantity) {
-            removeItem(product);
+            removeItem(existingItem);
+
+            return;
         }
 
         existingItem.decreaseQuantity(quantity);

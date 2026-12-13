@@ -17,16 +17,12 @@ public class main {
 
         Order order = new Order("ORD001", customerA);
 
-        order.addItem(productA, 3);
-        order.addItem(productB, 2);
+        order.addItem(productA, 5);
 
-        System.out.println(order.getorderItems());
+        System.out.println(order.calculateTotal());
 
-        OrderItem item = order.getorderItems().get(0);
+        order.removeQuantity(productA,2);
 
-        item.increaseQuantity(10);
-        item.updateUnitPrice(new BigDecimal("500000"));
-
-        System.out.println(order.getorderItems());
+        System.out.println(order.calculateTotal());
     }
 }
