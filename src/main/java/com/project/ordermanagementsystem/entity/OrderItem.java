@@ -34,28 +34,28 @@ public class OrderItem {
         return unitPrice;
     }
 
-    public void setProduct(Product product) {
+    private void setProduct(Product product) {
         if (product == null) {
             throw new IllegalArgumentException("Product cannot be blank");
         }
         this.product = product;
     }
 
-    public void setQuantity(int quantity) {
+    private void setQuantity(int quantity) {
         if (quantity <= 0) {
             throw new IllegalArgumentException("Quantity cannot be less than or equal 0");
         }
         this.quantity = quantity;
     }
 
-    public void setUnitPrice(BigDecimal unitPrice) {
+    private void setUnitPrice(BigDecimal unitPrice) {
         if (unitPrice == null || unitPrice.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Unit price cannot be null");
         }
         this.unitPrice = unitPrice;
     }
 
-    public BigDecimal calculateSubTotal(){
+    private BigDecimal calculateSubTotal(){
         return getUnitPrice().multiply(
                 BigDecimal.valueOf(getQuantity()));
     }
@@ -66,7 +66,7 @@ public class OrderItem {
         setQuantity(getQuantity() + amount);
     }
 
-    public boolean checkDuplicateProduct(Product product) {
+    private boolean checkDuplicateProduct(Product product) {
         if(product == null) throw new IllegalArgumentException("OrderItem cannot be null");
 
         if(product == this.getProduct()) return true;
@@ -74,7 +74,7 @@ public class OrderItem {
         return false;
     }
 
-    public void updateUnitPrice(BigDecimal newUnitPrice) {
+    private void updateUnitPrice(BigDecimal newUnitPrice) {
         setUnitPrice(newUnitPrice);
     }
 }

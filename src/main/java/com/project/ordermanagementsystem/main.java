@@ -13,14 +13,14 @@ public class main {
         Product productA = new Product("A01", "Java Book", BigDecimal.valueOf(100), 20);
         Product productB = new Product("A02", "Java Sock", BigDecimal.valueOf(50), 10);
 
-        Order order = new Order("ORD001", new Customer("C01","Hao","hao@mail.com","099999"), LocalDateTime.now());
+        Customer customerA = new Customer("C01","Hao","hao@mail.com","099999");
+
+        Order order = new Order("ORD001", customerA);
 
         order.addItem(productA, 3);
-        order.addItem(productA, 2);
+        order.addItem(productB, 2);
 
-        System.out.println(order.getorderItems().size()); // 1
-        System.out.println(order.getorderItems().get(0).getQuantity()); // 5
-        System.out.println(order.calculateTotal());
+        System.out.println(order);
 
 
     }
