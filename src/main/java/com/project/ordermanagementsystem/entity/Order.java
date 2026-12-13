@@ -1,7 +1,6 @@
 package com.project.ordermanagementsystem.entity;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +38,7 @@ public class Order {
         this.status = OrderStatus.NEW;
     }
 
-    public String getorderId() {
+    public String getOrderId() {
         return orderId;
     }
 
@@ -105,9 +104,6 @@ public class Order {
         if (status != OrderStatus.NEW) {
             throw new IllegalStateException("Only NEW orders can be modified");
         }
-        if (quantity <= 0) {
-            throw new IllegalArgumentException("Decrease quantity cannot be less than or equal 0");
-        }
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
@@ -141,7 +137,7 @@ public class Order {
 
     public void place() {
         if (status != OrderStatus.NEW) {
-            throw new IllegalStateException("Order cannot be placed");
+            throw new IllegalStateException("Only NEW order can be placed");
         }
 
         if (orderItems.isEmpty()) {

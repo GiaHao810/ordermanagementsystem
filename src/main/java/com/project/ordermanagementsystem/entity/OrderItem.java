@@ -10,9 +10,9 @@ public class OrderItem {
     @Override
     public String toString() {
         return "OrderItem{" +
-                "product=" + product +
-                "\n quantity=" + quantity +
-                "\n unitPriceAtPurchase=" + unitPrice +
+                "\nproduct=" + product +
+                "\nquantity=" + quantity +
+                "\nunitPrice=" + unitPrice +
                 '}';
     }
 
@@ -58,23 +58,17 @@ public class OrderItem {
     }
 
     void increaseQuantity(int quantity) {
-        int newQuantity = getQuantity() + quantity;
-
-        if (newQuantity > 0) {
-            setQuantity(newQuantity);
-        } else {
-            throw new IllegalArgumentException("Quantity cannot be less or equal than 0");
+        if(quantity <= 0) {
+            throw new IllegalArgumentException("Increase quantity cannot be less than or equal 0");
         }
+        setQuantity(getQuantity() + quantity);
     }
 
     void decreaseQuantity(int quantity) {
-        int newQuantity = getQuantity() - quantity;
-
-        if (newQuantity > 0) {
-            setQuantity(newQuantity);
-        } else {
-            throw new IllegalArgumentException("Quantity cannot be less or equal than 0");
+        if(quantity <= 0) {
+            throw new IllegalArgumentException("Decrease quantity cannot be less than or equal 0");
         }
+        setQuantity(getQuantity() - quantity);
     }
 
     void updateUnitPrice(BigDecimal newUnitPrice) {
