@@ -1,7 +1,10 @@
 package com.project.ordermanagementsystem.entity;
 
+import lombok.Getter;
+
 import java.math.BigDecimal;
 
+@Getter
 public class OrderItem {
     final private Product product;
     private int quantity;
@@ -24,18 +27,6 @@ public class OrderItem {
 
         setQuantity(quantity);
         setUnitPrice(product.getPrice());
-    }
-
-    public Product getProduct() {
-        return product;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public BigDecimal getUnitPrice() {
-        return unitPrice;
     }
 
     private void setQuantity(int quantity) {
