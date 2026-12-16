@@ -1,15 +1,9 @@
 package com.project.ordermanagementsystem;
 
-import com.project.ordermanagementsystem.entity.Customer;
-import com.project.ordermanagementsystem.entity.Order;
-import com.project.ordermanagementsystem.entity.OrderItem;
-import com.project.ordermanagementsystem.entity.Product;
-import org.junit.jupiter.api.BeforeAll;
+import com.project.ordermanagementsystem.entity.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.provider.ValueSource;
-import org.junit.jupiter.params.provider.ValueSources;
 
 import java.math.BigDecimal;
 
@@ -23,7 +17,7 @@ public class OrderTest {
     private Product dummyProduct;
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
         customer = new Customer(
                 "C001", "Hao", "hao@example.com", "0900000000"
         );
@@ -34,7 +28,7 @@ public class OrderTest {
         );
 
         dummyProduct = new Product(
-                "x","Dummy",
+                "x", "Dummy",
                 BigDecimal.ONE, 0
         );
 
@@ -42,7 +36,9 @@ public class OrderTest {
 
         order.addItem(product, 3);
     }
+
     @Test
+    @DisplayName("Them Product da ton tai va cap nhat gia")
     void shouldUpdateQuantityAndPriceWhenAddingExistingProduct() {
         product.setPrice(new BigDecimal("120000"));
 
@@ -64,29 +60,33 @@ public class OrderTest {
     }
 
     @Test
-    void decreaseSomeQuantity(){
+    @DisplayName("Giam mot phan so luong")
+    void decreaseSomeQuantity() {
+        order.removeQuantity(product, 2);
+
+        assertEquals(1, order.getOrderItems().size());
+    }
+
+    @Test
+    @DisplayName("Giam het so luong va xoa OrderItem")
+    void decreaseAllTheQuantity() {
         order.removeQuantity(product, 3);
 
-        assertEquals(2, order.getOrderItems().get(0).getQuantity());
+        assertEquals(0, order.getOrderItems().size());
     }
 
     @Test
-    void decreaseAllTheQuantity(){
-        order.removeQuantity(product, 5);
-
-        assertEquals(5, order.getOrderItems().get(0).getQuantity());
-    }
-
-    @Test
-    void unAllowToDecreaseMoreQuantity(){
+    @DisplayName("Tu choi giam qua so luong hien co")
+    void unAllowToDecreaseMoreQuantity() {
         assertThrows(
                 IllegalArgumentException.class, () -> {
-            order.removeQuantity(product, 6);
-        });
+                    order.removeQuantity(product, 6);
+                });
     }
 
     @Test
-    void unexistProduct(){
+    @DisplayName("Tu choi xoa Product khong ton tai")
+    void unexistProduct() {
         assertThrows(
                 IllegalStateException.class, () -> {
                     order.removeQuantity(dummyProduct, 2);
@@ -95,12 +95,76 @@ public class OrderTest {
     }
 
     @Test
-    void cantCancelEmptyOrder(){
-        order.removeQuantity(product,3);
+    @DisplayName("Should not cancel an empty order")
+    void cantCancelEmptyOrder() {
+        order.removeQuantity(product, 3);
         assertThrows(
                 IllegalStateException.class, () -> {
                     order.place();
                 }
         );
+    }
+
+    @Test
+    @DisplayName("Order duoc tao voi trang thai NEW & OrderItem empty & Order Constructor reject null Customer")
+    void newOrderStateEqualNull() {
+        order.removeQuantity(product, 3);
+        assertEquals(OrderStatus.NEW, order.getStatus());
+        //OrderItem empty
+        assertThrows(IllegalArgumentException.class, () -> {
+            Order newOrder = new Order("O001", null);
+            newOrder.addItem(product, 3);
+        });
+    }
+
+    @Test
+    @DisplayName("Should not place an empty order")
+    void shouldNotPlaceEmptyOrder() {
+        order.removeQuantity(product, 3);
+
+        assertThrows(IllegalStateException.class, () -> {
+            order.place();
+        });
+    }
+
+    @Test
+    @DisplayName("Successfully place an order when it do have OrderItem")
+    void placeSuccessfullyPlaceOrder() {
+        order.place();
+        assertEquals(OrderStatus.PLACED, order.getStatus());
+    }
+
+    @Test
+    @DisplayName("Cannot add OrderItem after placed")
+    void cannotAddOrderItemAfterPlaced() {
+        order.place();
+        assertThrows(IllegalStateException.class, () -> {
+            order.addItem(product, 3);
+        });
+    }
+
+    @Test
+    @DisplayName("Success cancel when the OrderStatus is NEW")
+    void cancelOrderStatusIsNew() {
+        order.cancel();
+        assertEquals(OrderStatus.CANCELLED, order.getStatus());
+    }
+
+    @Test
+    @DisplayName("Cannot cancel two time")
+    void cannotCancelTwoTime() {
+        order.cancel();
+        assertThrows(IllegalStateException.class, () -> {
+            order.cancel();
+        });
+    }
+
+    @Test
+    @DisplayName("Cannot cancel a placed order")
+    void cannotCancelAPlacedOrder() {
+        order.place();
+        assertThrows(IllegalStateException.class, () -> {
+            order.cancel();
+        });
     }
 }
