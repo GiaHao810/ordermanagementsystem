@@ -4,33 +4,49 @@ import com.project.ordermanagementsystem.entity.Customer;
 import com.project.ordermanagementsystem.entity.Order;
 import com.project.ordermanagementsystem.entity.OrderItem;
 import com.project.ordermanagementsystem.entity.Product;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.ValueSources;
 
 import java.math.BigDecimal;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class OrderTest {
-    @Test
-    void shouldUpdateQuantityAndPriceWhenAddingExistingProduct() {
 
-        Customer customer = new Customer(
+    private Order order;
+    private Customer customer;
+    private Product product;
+    private Product dummyProduct;
+
+    @BeforeEach
+    void setUp(){
+        customer = new Customer(
                 "C001", "Hao", "hao@example.com", "0900000000"
         );
 
-        Product product = new Product(
+        product = new Product(
                 "P001", "Keyboard",
                 new BigDecimal("100000"), 100
         );
 
-        Order order = new Order("O001", customer);
+        dummyProduct = new Product(
+                "x","Dummy",
+                BigDecimal.ONE, 0
+        );
 
-        order.addItem(product, 2);
-
-        product.setPrice(new BigDecimal("120000"));
+        order = new Order("O001", customer);
 
         order.addItem(product, 3);
+    }
+    @Test
+    void shouldUpdateQuantityAndPriceWhenAddingExistingProduct() {
+        product.setPrice(new BigDecimal("120000"));
+
+        order.addItem(product, 2);
 
         OrderItem item = order.getOrderItems().get(0);
 
@@ -48,15 +64,43 @@ public class OrderTest {
     }
 
     @Test
-    @DisplayName("Hello")
-    void checkOrderOperation(){
-        Product productA = new Product("A01", "Java Book", BigDecimal.valueOf(100), 20);
-        Product productB = new Product("A02", "Java Sock", BigDecimal.valueOf(50), 10);
+    void decreaseSomeQuantity(){
+        order.removeQuantity(product, 3);
 
-        Customer customerA = new Customer("C01","Hao","hao@mail.com","099999");
+        assertEquals(2, order.getOrderItems().get(0).getQuantity());
+    }
 
-        BigDecimal actualAmount = BigDecimal.ONE;
-        BigDecimal expectedAmount = BigDecimal.ONE;
-        assertEquals(expectedAmount,actualAmount.compareTo(expectedAmount));
+    @Test
+    void decreaseAllTheQuantity(){
+        order.removeQuantity(product, 5);
+
+        assertEquals(5, order.getOrderItems().get(0).getQuantity());
+    }
+
+    @Test
+    void unAllowToDecreaseMoreQuantity(){
+        assertThrows(
+                IllegalArgumentException.class, () -> {
+            order.removeQuantity(product, 6);
+        });
+    }
+
+    @Test
+    void unexistProduct(){
+        assertThrows(
+                IllegalStateException.class, () -> {
+                    order.removeQuantity(dummyProduct, 2);
+                }
+        );
+    }
+
+    @Test
+    void cantCancelEmptyOrder(){
+        order.removeQuantity(product,3);
+        assertThrows(
+                IllegalStateException.class, () -> {
+                    order.place();
+                }
+        );
     }
 }
