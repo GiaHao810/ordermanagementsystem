@@ -98,25 +98,25 @@ public class Order {
     }
 
     public void removeQuantity(Product product, int quantity) {
-        if (product == null) {
+        if (product == null)
             throw new IllegalArgumentException("Product cannot be null");
-        }
+        if(quantity <= 0)
+            throw new IllegalStateException("Quantity must be greater than 0");
 
         ensureOrderIsNew();
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
-        if (existingItem == null) {
+        if (existingItem == null)
             throw new IllegalStateException("Product cannot be found");
-        }
 
-        if(existingItem.getQuantity() < quantity) {
+
+        if(existingItem.getQuantity() < quantity)
             throw new IllegalArgumentException("Decrease quantity cannot be higher than the order quantity");
-        }
+
 
         if(existingItem.getQuantity() == quantity) {
             removeItem(existingItem);
-
             return;
         }
 
