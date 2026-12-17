@@ -12,11 +12,15 @@ public class Product {
     public Product(String id, String name, BigDecimal price, int stock) {
         if(id == null || id.isEmpty())
             throw new IllegalArgumentException("Product ID cannot be null or empty");
+        if(name == null || name.isBlank())
+            throw new IllegalArgumentException("Name cannot be null or empty");
+        if(price == null || price.compareTo(BigDecimal.ZERO) <= 0)
+            throw new IllegalArgumentException("Price cannot be negative or empty");
 
         this.id = id;
-        setName(name);
-        setPrice(price);
-        setStock(stock);
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
         this.status = Status.ACTIVE;
     }
 
@@ -51,36 +55,25 @@ public class Product {
         return status;
     }
 
-    public void setName(String name) {
-        if(name == null || name.isBlank()){
-            throw new IllegalArgumentException("Name cannot be null or empty");
-        }
-        this.name = name;
-    }
-
-    public void setPrice(BigDecimal price) {
-        if(price == null || price.compareTo(BigDecimal.ZERO) <= 0){
+    public void setPrice(BigDecimal newPrice){
+        if(price == null || price.compareTo(BigDecimal.ZERO) <= 0)
             throw new IllegalArgumentException("Price cannot be negative or empty");
-        }
-        this.price = price;
+        price = newPrice;
     }
 
-    public void setStock(int stock) {
-        if(stock < 0){
-            throw new IllegalArgumentException("Stock cannot be negative");
-        }
-        this.stock = stock;
+    private void decreaseStock(int quantity){
+        if(quantity <= 0)
+            throw new IllegalArgumentException("Decrease quantity cannot be less than or equal 0");
+        if(quantity > stock)
+            throw new IllegalArgumentException("Decrease quantity cannot be greater than stock");
+
+        stock -= quantity;
     }
 
-    public boolean checkAvailableStock(int quantity){
-        if(quantity > 0 && quantity > this.stock){
-            return true;
-        }
+    private void increaseStock(int quantity){
+        if(quantity <= 0)
+            throw new IllegalArgumentException("Increase quantity cannot be less than or equal 0");
 
-        return false;
+        stock += quantity;
     }
-
-    private void decreaseStock(int quantity){}
-
-    private void increaseStock(int quantity){}
 }
