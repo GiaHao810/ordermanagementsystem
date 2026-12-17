@@ -64,7 +64,7 @@ public class OrderTest {
     void decreaseSomeQuantity() {
         order.removeQuantity(product, 2);
 
-        assertEquals(1, order.getOrderItems().size());
+        assertEquals(1, order.getOrderItems().get(0).getQuantity());
     }
 
     @Test
@@ -72,7 +72,8 @@ public class OrderTest {
     void decreaseAllTheQuantity() {
         order.removeQuantity(product, 3);
 
-        assertEquals(0, order.getOrderItems().size());
+        assertTrue(order.getOrderItems().isEmpty());
+        assertEquals(BigDecimal.ZERO, order.calculateTotal());
     }
 
     @Test
@@ -100,20 +101,26 @@ public class OrderTest {
         order.removeQuantity(product, 3);
         assertThrows(
                 IllegalStateException.class, () -> {
-                    order.place();
+                    order.cancel();
                 }
         );
     }
 
     @Test
-    @DisplayName("Order duoc tao voi trang thai NEW & OrderItem empty & Order Constructor reject null Customer")
-    void newOrderStateEqualNull() {
-        order.removeQuantity(product, 3);
-        assertEquals(OrderStatus.NEW, order.getStatus());
-        //OrderItem empty
+    @DisplayName("Order duoc tao voi trang thai NEW")
+    void shouldCreateNewEmptyOr() {
+        Order newOrder = new Order("O002", customer);
+
+        assertEquals(OrderStatus.NEW, newOrder.getStatus());
+        assertTrue(newOrder.getOrderItems().isEmpty());
+        assertEquals(BigDecimal.ZERO, newOrder.calculateTotal());
+    }
+
+    @Test
+    @DisplayName("Order Constructor reject null Customer")
+    void shouldRejectNullCustomer() {
         assertThrows(IllegalArgumentException.class, () -> {
-            Order newOrder = new Order("O001", null);
-            newOrder.addItem(product, 3);
+            new Order("O003", null);
         });
     }
 
