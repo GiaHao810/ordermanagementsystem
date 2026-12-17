@@ -7,7 +7,7 @@ public class Product {
     private String name;
     private BigDecimal price;
     private int stock;
-    private final Status status;
+    private final ProductStatus productStatus;
 
     public Product(String id, String name, BigDecimal price, int stock) {
         if(id == null || id.isEmpty())
@@ -21,7 +21,7 @@ public class Product {
         this.name = name;
         this.price = price;
         this.stock = stock;
-        this.status = Status.ACTIVE;
+        this.productStatus = ProductStatus.ACTIVE;
     }
 
     @Override
@@ -31,7 +31,7 @@ public class Product {
                 ", name='" + name + '\'' +
                 ", price=" + price +
                 ", stock=" + stock +
-                ", status=" + status +
+                ", status=" + productStatus +
                 '}';
     }
 
@@ -51,8 +51,8 @@ public class Product {
         return stock;
     }
 
-    public Status getStatus() {
-        return status;
+    public ProductStatus getStatus() {
+        return productStatus;
     }
 
     public void setPrice(BigDecimal newPrice){
@@ -61,7 +61,8 @@ public class Product {
         price = newPrice;
     }
 
-    private void decreaseStock(int quantity){
+    void decreaseStock(int quantity){
+        checkStatus();
         if(quantity <= 0)
             throw new IllegalArgumentException("Decrease quantity cannot be less than or equal 0");
         if(quantity > stock)
@@ -70,10 +71,16 @@ public class Product {
         stock -= quantity;
     }
 
-    private void increaseStock(int quantity){
+    void increaseStock(int quantity){
+        checkStatus();
         if(quantity <= 0)
             throw new IllegalArgumentException("Increase quantity cannot be less than or equal 0");
 
         stock += quantity;
+    }
+
+    private void checkStatus(){
+        if(productStatus.equals(ProductStatus.INACTIVE))
+            throw new IllegalStateException("Product is not active");
     }
 }
