@@ -40,7 +40,7 @@ public class OrderTest {
     @Test
     @DisplayName("Them Product da ton tai va cap nhat gia")
     void shouldUpdateQuantityAndPriceWhenAddingExistingProduct() {
-        product.setPrice(new BigDecimal("120000"));
+        product.changePrice(new BigDecimal("120000"));
 
         order.addItem(product, 2);
 

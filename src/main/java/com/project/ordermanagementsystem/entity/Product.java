@@ -7,15 +7,17 @@ public class Product {
     private String name;
     private BigDecimal price;
     private int stock;
-    private final ProductStatus productStatus;
+    private ProductStatus productStatus;
 
     public Product(String id, String name, BigDecimal price, int stock) {
-        if(id == null || id.isEmpty())
+        if(id == null || id.isEmpty() || id.isBlank())
             throw new IllegalArgumentException("Product ID cannot be null or empty");
         if(name == null || name.isBlank())
             throw new IllegalArgumentException("Name cannot be null or empty");
         if(price == null || price.compareTo(BigDecimal.ZERO) <= 0)
             throw new IllegalArgumentException("Price cannot be negative or empty");
+        if(stock < 0)
+            throw new IllegalArgumentException("Stock cannot be negative");
 
         this.id = id;
         this.name = name;
@@ -55,14 +57,22 @@ public class Product {
         return productStatus;
     }
 
-    public void setPrice(BigDecimal newPrice){
-        if(price == null || price.compareTo(BigDecimal.ZERO) <= 0)
-            throw new IllegalArgumentException("Price cannot be negative or empty");
+    public void changeName(String newName) {
+        if(newName == null || newName.isBlank())
+            throw new IllegalArgumentException("Name cannot be blank or empty");
+
+        name = newName;
+    }
+
+    public void changePrice(BigDecimal newPrice){
+        if(newPrice == null || newPrice.compareTo(BigDecimal.ZERO) < 0)
+            throw new IllegalArgumentException("Price cannot be negative or equal zero");
         price = newPrice;
     }
 
-    void decreaseStock(int quantity){
-        checkStatus();
+    public void decreaseStock(int quantity){
+        if(isProductActive())
+            throw new IllegalStateException("Product is deactivated");
         if(quantity <= 0)
             throw new IllegalArgumentException("Decrease quantity cannot be less than or equal 0");
         if(quantity > stock)
@@ -71,16 +81,30 @@ public class Product {
         stock -= quantity;
     }
 
-    void increaseStock(int quantity){
-        checkStatus();
+    public void increaseStock(int quantity){
+        if(isProductActive())
+            throw new IllegalStateException("Product is deactivated");
         if(quantity <= 0)
             throw new IllegalArgumentException("Increase quantity cannot be less than or equal 0");
 
         stock += quantity;
     }
 
-    private void checkStatus(){
+    private boolean isProductActive(){
+        return productStatus == ProductStatus.ACTIVE;
+    }
+
+    public void deactivate(){
         if(productStatus.equals(ProductStatus.INACTIVE))
-            throw new IllegalStateException("Product is not active");
+            throw new IllegalArgumentException(("Product is deactivated"));
+
+        productStatus = ProductStatus.INACTIVE;
+    }
+
+    public void activate(){
+        if(productStatus.equals(ProductStatus.ACTIVE))
+            throw new IllegalArgumentException(("Product is activated"));
+
+        productStatus = ProductStatus.ACTIVE;
     }
 }
