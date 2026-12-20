@@ -174,4 +174,14 @@ public class OrderTest {
             order.cancel();
         });
     }
+
+    @Test
+    @DisplayName("Product in placed order shouldn't change when the current Product update")
+    void cannotChangeProductInPlacedOrder() {
+        order.place();
+
+        product.changePrice(BigDecimal.valueOf(200000));
+
+        assertEquals(BigDecimal.valueOf(100000), order.getOrderItems().get(0).getUnitPrice());
+    }
 }

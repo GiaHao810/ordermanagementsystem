@@ -6,27 +6,27 @@ import java.math.BigDecimal;
 
 @Getter
 public class OrderItem {
-    final private Product product;
+    final private ProductSnapshot productSnapshot;
     private int quantity;
     private BigDecimal unitPrice;
 
     @Override
     public String toString() {
         return "OrderItem{" +
-                "\nproduct=" + product +
+                "\nproduct=" + productSnapshot +
                 "\nquantity=" + quantity +
                 "\nunitPrice=" + unitPrice +
                 '}';
     }
 
-    public OrderItem(Product product, int quantity) {
-        if (product == null)
+    public OrderItem(ProductSnapshot productSnapshot, int quantity) {
+        if (productSnapshot == null)
             throw new IllegalArgumentException("Product cannot be blank");
 
-        this.product = product;
+        this.productSnapshot = productSnapshot;
 
         setQuantity(quantity);
-        setUnitPrice(product.getPrice());
+        setUnitPrice(productSnapshot.unitPrice());
     }
 
     private void setQuantity(int quantity) {

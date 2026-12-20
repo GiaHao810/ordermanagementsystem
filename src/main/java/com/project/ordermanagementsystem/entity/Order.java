@@ -82,11 +82,13 @@ public class Order {
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
+        ProductSnapshot productSnapshot = new ProductSnapshot(product.getId(), product.getName(), product.getPrice());
+
         if (existingItem != null) {
             existingItem.increaseQuantity(quantity);
             existingItem.updateUnitPrice(product.getPrice());
         } else {
-            orderItems.add(new OrderItem(product, quantity));
+            orderItems.add(new OrderItem(productSnapshot, quantity));
         }
     }
 
@@ -126,7 +128,7 @@ public class Order {
     private OrderItem findItemByProductId(String productId) {
         for (OrderItem item : orderItems) {
             if (Objects.equals(
-                    item.getProduct().getId(), productId)) {
+                    item.getProductSnapshot().id(), productId)) {
                 return item;
             }
         }
