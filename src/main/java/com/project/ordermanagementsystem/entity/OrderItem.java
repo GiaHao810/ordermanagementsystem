@@ -8,14 +8,12 @@ import java.math.BigDecimal;
 public class OrderItem {
     final private ProductSnapshot productSnapshot;
     private int quantity;
-    private BigDecimal unitPrice;
 
     @Override
     public String toString() {
         return "OrderItem{" +
                 "\nproduct=" + productSnapshot +
                 "\nquantity=" + quantity +
-                "\nunitPrice=" + unitPrice +
                 '}';
     }
 
@@ -26,7 +24,6 @@ public class OrderItem {
         this.productSnapshot = productSnapshot;
 
         setQuantity(quantity);
-        setUnitPrice(productSnapshot.unitPrice());
     }
 
     private void setQuantity(int quantity) {
@@ -36,15 +33,8 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
-    private void setUnitPrice(BigDecimal unitPrice) {
-        if (unitPrice == null || unitPrice.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Unit price cannot be null");
-        }
-        this.unitPrice = unitPrice;
-    }
-
     public BigDecimal calculateSubTotal(){
-        return getUnitPrice().multiply(
+        return productSnapshot.unitPrice().multiply(
                 BigDecimal.valueOf(getQuantity()));
     }
 
@@ -62,9 +52,5 @@ public class OrderItem {
             throw new  IllegalArgumentException("Decrease quantity cannot be greater than or equal the order quantity");
         }
         setQuantity(getQuantity() - quantity);
-    }
-
-    void updateUnitPrice(BigDecimal newUnitPrice) {
-        setUnitPrice(newUnitPrice);
     }
 }

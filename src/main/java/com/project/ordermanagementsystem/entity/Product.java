@@ -1,7 +1,10 @@
 package com.project.ordermanagementsystem.entity;
 
+import lombok.Getter;
+
 import java.math.BigDecimal;
 
+@Getter
 public class Product {
     private final String id;
     private String name;
@@ -10,7 +13,7 @@ public class Product {
     private ProductStatus productStatus;
 
     public Product(String id, String name, BigDecimal price, int stock) {
-        if(id == null || id.isEmpty() || id.isBlank())
+        if(id == null || id.isBlank())
             throw new IllegalArgumentException("Product ID cannot be null or empty");
         if(name == null || name.isBlank())
             throw new IllegalArgumentException("Name cannot be null or empty");
@@ -35,22 +38,6 @@ public class Product {
                 ", stock=" + stock +
                 ", status=" + productStatus +
                 '}';
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public BigDecimal getPrice() {
-        return price;
-    }
-
-    public int getStock() {
-        return stock;
     }
 
     public ProductStatus getStatus() {

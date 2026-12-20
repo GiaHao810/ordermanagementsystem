@@ -1,11 +1,14 @@
 package com.project.ordermanagementsystem.entity;
 
+import lombok.Getter;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+@Getter
 public class Order {
     private final String orderId;
     private final Customer customer;
@@ -38,24 +41,8 @@ public class Order {
         this.status = OrderStatus.NEW;
     }
 
-    public String getOrderId() {
-        return orderId;
-    }
-
-    public Customer getCustomer() {
-        return customer;
-    }
-
     public List<OrderItem> getOrderItems() {
         return List.copyOf(orderItems);
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public OrderStatus getStatus() {
-        return status;
     }
 
     public BigDecimal calculateTotal() {
@@ -68,25 +55,20 @@ public class Order {
     }
 
     public void addItem(Product product, int quantity) {
-        if (product == null) {
-            throw new IllegalArgumentException(
-                    "Product cannot be null"
-            );
-        }
-
-        if(quantity<=0) {
+        if (product == null)
+            throw new IllegalArgumentException("Product cannot be null");
+        if(quantity<=0)
             throw new IllegalArgumentException("Quantity cannot be less than 0");
-        }
 
         ensureOrderIsNew();
 
-        OrderItem existingItem = findItemByProductId(product.getId());
+        OrderItem existingOrderItem = findItemByProductId(product.getId());
 
-        ProductSnapshot productSnapshot = new ProductSnapshot(product.getId(), product.getName());
+        ProductSnapshot productSnapshot = new ProductSnapshot(product.getId(), product.getName(), product.getPrice());
 
-        if (existingItem != null) {
-            existingItem.increaseQuantity(quantity);
-            existingItem.updateUnitPrice(product.getPrice());
+        if (existingOrderItem != null) {
+            existingOrderItem.increaseQuantity(quantity);
+
         } else {
             orderItems.add(new OrderItem(productSnapshot, quantity));
         }

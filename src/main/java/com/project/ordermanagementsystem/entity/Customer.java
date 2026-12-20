@@ -1,5 +1,8 @@
 package com.project.ordermanagementsystem.entity;
 
+import lombok.Getter;
+
+@Getter
 public class Customer {
     private final String id;
     private String fullName;
@@ -26,14 +29,6 @@ public class Customer {
         setPhoneNumber(phoneNumber);
     }
 
-    public String getId() {
-        return id;
-    }
-
-    public String getFullName() {
-        return fullName;
-    }
-
     private void setFullName(String fullName) {
         if (fullName == null || fullName.isBlank()) {
             throw new IllegalArgumentException("Fullname cannot be blank");
@@ -41,19 +36,11 @@ public class Customer {
         this.fullName = fullName;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
     private void setEmail(String email) {
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("Email cannot be blank");
         }
         this.email = email;
-    }
-
-    public String getPhoneNumber() {
-        return phoneNumber;
     }
 
     private void setPhoneNumber(String phoneNumber) {
