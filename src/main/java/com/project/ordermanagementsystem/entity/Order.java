@@ -82,7 +82,7 @@ public class Order {
 
         OrderItem existingItem = findItemByProductId(product.getId());
 
-        ProductSnapshot productSnapshot = new ProductSnapshot(product.getId(), product.getName(), product.getPrice());
+        ProductSnapshot productSnapshot = new ProductSnapshot(product.getId(), product.getName());
 
         if (existingItem != null) {
             existingItem.increaseQuantity(quantity);
