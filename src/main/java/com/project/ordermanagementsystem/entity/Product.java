@@ -3,18 +3,17 @@ package com.project.ordermanagementsystem.entity;
 import lombok.Getter;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 @Getter
 public class Product {
-    private final String id;
+    private final UUID id;
     private String name;
     private BigDecimal price;
     private int stock;
     private ProductStatus productStatus;
 
-    public Product(String id, String name, BigDecimal price, int stock) {
-        if(id == null || id.isBlank())
-            throw new IllegalArgumentException("Product ID cannot be null or empty");
+    public Product(String name, BigDecimal price, int stock) {
         if(name == null || name.isBlank())
             throw new IllegalArgumentException("Name cannot be null or empty");
         if(price == null || price.compareTo(BigDecimal.ZERO) <= 0)
@@ -22,7 +21,7 @@ public class Product {
         if(stock < 0)
             throw new IllegalArgumentException("Stock cannot be negative");
 
-        this.id = id;
+        id = UUID.randomUUID();
         this.name = name;
         this.price = price;
         this.stock = stock;
@@ -45,6 +44,7 @@ public class Product {
     }
 
     public void changeName(String newName) {
+        ensureProductIsActivated();
         if(newName == null || newName.isBlank())
             throw new IllegalArgumentException("Name cannot be blank or empty");
 
@@ -52,14 +52,14 @@ public class Product {
     }
 
     public void changePrice(BigDecimal newPrice){
+        ensureProductIsActivated();
         if(newPrice == null || newPrice.compareTo(BigDecimal.ZERO) <= 0)
             throw new IllegalArgumentException("Price cannot be negative or equal zero");
         price = newPrice;
     }
 
     public void decreaseStock(int quantity){
-        if(!isProductActive())
-            throw new IllegalStateException("Product is deactivated");
+        ensureProductIsActivated();
         if(quantity <= 0)
             throw new IllegalArgumentException("Decrease quantity cannot be less than or equal 0");
         if(quantity > stock)
@@ -69,21 +69,20 @@ public class Product {
     }
 
     public void increaseStock(int quantity){
-        if(!isProductActive())
-            throw new IllegalStateException("Product is deactivated");
+        ensureProductIsActivated();
         if(quantity <= 0)
             throw new IllegalArgumentException("Increase quantity cannot be less than or equal 0");
 
         stock += quantity;
     }
 
-    private boolean isProductActive(){
-        return productStatus == ProductStatus.ACTIVE;
+    private void ensureProductIsActivated(){
+        if(productStatus != ProductStatus.ACTIVE)
+            throw new IllegalStateException("Product is deactivated");
     }
 
     public void deactivate(){
-        if(productStatus.equals(ProductStatus.INACTIVE))
-            throw new IllegalArgumentException(("Product is deactivated"));
+        ensureProductIsActivated();
 
         productStatus = ProductStatus.INACTIVE;
     }

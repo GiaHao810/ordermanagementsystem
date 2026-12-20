@@ -2,9 +2,12 @@ package com.project.ordermanagementsystem.entity;
 
 import lombok.Getter;
 
+import java.util.UUID;
+
 @Getter
 public class Customer {
-    private final String id;
+    private final UUID id;
+    private final Cart cart;
     private String fullName;
     private String email;
     private String phoneNumber;
@@ -19,11 +22,9 @@ public class Customer {
                 '}';
     }
 
-    public Customer(String id, String fullName, String email, String phoneNumber) {
-        if(id == null)
-            throw new IllegalArgumentException("Customer ID cannot be null");
-
-        this.id = id;
+    public Customer(String fullName, String email, String phoneNumber) {
+        id = UUID.randomUUID();
+        cart = new Cart(this);
         setFullName(fullName);
         setEmail(email);
         setPhoneNumber(phoneNumber);

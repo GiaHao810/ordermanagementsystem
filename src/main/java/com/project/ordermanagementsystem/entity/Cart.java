@@ -8,17 +8,14 @@ import java.util.UUID;
 
 @Getter
 public class Cart {
-    private final String id;
+    private final UUID id;
     private final Customer owner;
     private List<CartItem> cartItems;
 
-    public Cart(String id, Customer owner) {
-        if(id==null || id.isEmpty())
-            throw new IllegalStateException("Cart ID cannot be null or blank");
+    public Cart(Customer owner) {
         if(owner == null)
             throw new IllegalStateException("Owner cannot be null");
-
-        this.id = id;
+        id = UUID.randomUUID();
         this.owner = owner;
         cartItems = new ArrayList<CartItem>();
     }
@@ -27,22 +24,28 @@ public class Cart {
         return List.copyOf(cartItems);
     }
 
-    void addNewProduct(Product product, int quantity) {
+    public void addNewProduct(Product product, int quantity) {
         if(product == null)
             throw new IllegalArgumentException("Product cannot be null");
         if(quantity <= 0)
             throw new IllegalArgumentException("Quantity cannot be negative or zero");
 
-        CartItem newCartItem = new CartItem(UUID.randomUUID(),product, quantity);
+        CartItem existingCartItem = findCartItemByProduct(product);
+        CartItem newCartItem;
 
-        cartItems.add(newCartItem);
+        if(existingCartItem == null) {
+            newCartItem = new CartItem(product, quantity);
+            cartItems.add(newCartItem);
+        } else {
+            increaseProductQuantity(product, quantity);
+        }
     }
 
-    void removeProduct(Product removeProduct) {
+    public void removeProduct(Product removeProduct) {
         if(removeProduct == null)
             throw new IllegalArgumentException("Product cannot be null");
 
-        CartItem existingCartItem = findCartItemByID(removeProduct.getId());
+        CartItem existingCartItem = findCartItemByProduct(removeProduct);
 
         if(existingCartItem != null)
             cartItems.remove(existingCartItem);
@@ -50,11 +53,11 @@ public class Cart {
             throw new IllegalStateException("Cart Item cannot be found");
     }
 
-    void increaseProductQuantity(Product product, int quantity) {
+    public void increaseProductQuantity(Product product, int quantity) {
         if(product == null)
             throw new IllegalArgumentException("Product cannot be null");
 
-        CartItem existingCartItem = findCartItemByID(product.getId());
+        CartItem existingCartItem = findCartItemByProduct(product);
 
         if(existingCartItem != null)
             existingCartItem.increaseQuantity(quantity);
@@ -62,11 +65,11 @@ public class Cart {
             throw new IllegalStateException("Product cannot be found");
     }
 
-    void decreaseProductQuantity(Product product, int quantity) {
+    public void decreaseProductQuantity(Product product, int quantity) {
         if(product == null)
             throw new IllegalArgumentException("Product cannot be null");
 
-        CartItem existingCartItem = findCartItemByID(product.getId());
+        CartItem existingCartItem = findCartItemByProduct(product);
 
         if(existingCartItem != null)
             if(existingCartItem.getQuantity() != quantity)  existingCartItem.decreaseQuantity(quantity);
@@ -74,9 +77,9 @@ public class Cart {
         else throw new IllegalStateException("Product cannot be found");
     }
 
-    private CartItem findCartItemByID(String id) {
+    private CartItem findCartItemByProduct(Product product) {
         for(CartItem cartItem : cartItems) {
-            if (cartItem.getId().equals(id)){
+            if (cartItem.getProduct().getId().equals(id)){
                 return cartItem;
             }
         }

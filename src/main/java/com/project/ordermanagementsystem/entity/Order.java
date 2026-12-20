@@ -7,10 +7,11 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 @Getter
 public class Order {
-    private final String orderId;
+    private final UUID orderId;
     private final Customer customer;
     private final List<OrderItem> orderItems;
     private final LocalDateTime createdAt;
@@ -27,14 +28,11 @@ public class Order {
                 '}';
     }
 
-    public Order(String orderId, Customer customer) {
-
-        if(orderId==null)
-            throw new IllegalArgumentException("orderId cannot be null");
+    public Order(Customer customer) {
         if(customer==null)
             throw new IllegalArgumentException("Customer cannot be null");
 
-        this.orderId = orderId;
+        orderId = UUID.randomUUID();
         this.customer = customer;
         this.createdAt = LocalDateTime.now();
         this.orderItems = new ArrayList<>();

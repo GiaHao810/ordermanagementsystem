@@ -3,6 +3,7 @@ package com.project.ordermanagementsystem.entity;
 import lombok.Getter;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 @Getter
 public class OrderItem {
@@ -22,7 +23,6 @@ public class OrderItem {
             throw new IllegalArgumentException("Product cannot be blank");
 
         this.productSnapshot = productSnapshot;
-
         setQuantity(quantity);
     }
 
