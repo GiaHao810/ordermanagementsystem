@@ -65,24 +65,24 @@ public class Product {
     }
 
     public void changePrice(BigDecimal newPrice){
-        if(newPrice == null || newPrice.compareTo(BigDecimal.ZERO) < 0)
+        if(newPrice == null || newPrice.compareTo(BigDecimal.ZERO) <= 0)
             throw new IllegalArgumentException("Price cannot be negative or equal zero");
         price = newPrice;
     }
 
     public void decreaseStock(int quantity){
-        if(isProductActive())
+        if(!isProductActive())
             throw new IllegalStateException("Product is deactivated");
         if(quantity <= 0)
             throw new IllegalArgumentException("Decrease quantity cannot be less than or equal 0");
         if(quantity > stock)
-            throw new IllegalArgumentException("Decrease quantity cannot be greater than stock");
+            throw new IllegalArgumentException("Decrease quantity cannot be greater than the current stock");
 
         stock -= quantity;
     }
 
     public void increaseStock(int quantity){
-        if(isProductActive())
+        if(!isProductActive())
             throw new IllegalStateException("Product is deactivated");
         if(quantity <= 0)
             throw new IllegalArgumentException("Increase quantity cannot be less than or equal 0");

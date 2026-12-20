@@ -41,7 +41,7 @@ public class ProductTest {
     }
 
     @ParameterizedTest
-    @ValueSource(longs = {-1,-100})
+    @ValueSource(longs = {0,-1,-100})
     @NullSource
     @DisplayName("Cap nhat gia null hoac am")
     void shouldNotUpdatePriceWhenNullOrNegative(Long price){
@@ -81,9 +81,9 @@ public class ProductTest {
     }
 
     @ParameterizedTest
-    @ValueSource(ints = {0, -5})
-    @DisplayName("Tu choi giam ton kho bang so 0 hoac am")
-    void shouldRejectStocDecreaseStocktWhenQuantityIsEqualZeroOrNegative(int decreaseQuantity){
+    @ValueSource(ints = {0, -5, 11})
+    @DisplayName("Tu choi giam ton kho bang so 0 hoac am hoac lon hon stock hien co")
+    void shouldRejectStocDecreaseStocktWhenQuantityIsEqualZeroOrNegativeOrLargerThanCurrentStock(int decreaseQuantity){
         assertThrows(IllegalArgumentException.class, () -> product.decreaseStock(decreaseQuantity));
     }
 
@@ -98,7 +98,17 @@ public class ProductTest {
     @Test
     @DisplayName("Activate Product again")
     void shouldActivateProduct(){
-        product.activate();
+        product.deactivate();
+        if(product.getStatus().equals(ProductStatus.INACTIVE)){
+            product.activate();
+        }
         assertEquals(ProductStatus.ACTIVE, product.getStatus());
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1,-99999999})
+    @DisplayName("Constructor khong chap nhan Stock am")
+    void shouldRejectNegativeStockQuantityByConstructor(int stockQuantity){
+        assertThrows(IllegalArgumentException.class, () -> new Product("TEST01", "NEGATIVE STOCK", BigDecimal.ONE, stockQuantity));
     }
 }
